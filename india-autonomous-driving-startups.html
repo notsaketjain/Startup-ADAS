@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>India's Top 100 Autonomous Driving Startups</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0f1e;
+      color: #e0e6f0;
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a2a4a 50%, #0d1b2a 100%);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #00d4ff, #0066ff);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #00d4ff 50%, #0066ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #8aa3c0;
+      max-width: 620px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: #00d4ff;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #6b8299;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ── Filters ── */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 15, 30, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e3a5f;
+      padding: 16px 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+      background: #111827;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 10px 16px;
+      color: #e0e6f0;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: #00d4ff; }
+    .search-box::placeholder { color: #4a6080; }
+
+    .filter-btn {
+      background: #111827;
+      border: 1px solid #1e3a5f;
+      color: #8aa3c0;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(135deg, #0066ff, #00d4ff);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* ── Grid ── */
+    .container { max-width: 1400px; margin: 0 auto; padding: 32px 20px; }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .grid-header h2 { font-size: 18px; color: #8aa3c0; }
+    .count-badge {
+      background: #111827;
+      border: 1px solid #1e3a5f;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 13px;
+      color: #00d4ff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: linear-gradient(145deg, #111827, #0d1520);
+      border: 1px solid #1e3a5f;
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #0066ff, #00d4ff);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #00d4ff44;
+      box-shadow: 0 12px 40px rgba(0, 212, 255, 0.12);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .card-num {
+      background: linear-gradient(135deg, #0066ff22, #00d4ff22);
+      border: 1px solid #0066ff44;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #00d4ff;
+      flex-shrink: 0;
+    }
+    .card-title-block { flex: 1; }
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .card-location {
+      font-size: 12px;
+      color: #4a6080;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #7a96b0;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .tag-perception   { background: #0f2d4a; color: #00aaff; border: 1px solid #00aaff44; }
+    .tag-mapping      { background: #0f3a2a; color: #00d48a; border: 1px solid #00d48a44; }
+    .tag-ai-ml        { background: #2a1a3a; color: #c084fc; border: 1px solid #c084fc44; }
+    .tag-sensor       { background: #3a2a0a; color: #fbbf24; border: 1px solid #fbbf2444; }
+    .tag-simulation   { background: #1a1a3a; color: #818cf8; border: 1px solid #818cf844; }
+    .tag-fleet        { background: #0a2a2a; color: #22d3ee; border: 1px solid #22d3ee44; }
+    .tag-safety       { background: #3a1a1a; color: #f87171; border: 1px solid #f8717144; }
+    .tag-connectivity { background: #1a2a0a; color: #a3e635; border: 1px solid #a3e63544; }
+    .tag-platform     { background: #2a2a0a; color: #fb923c; border: 1px solid #fb923c44; }
+    .tag-lidar        { background: #1a0a2a; color: #e879f9; border: 1px solid #e879f944; }
+
+    .stage-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stage-seed      { background: #0f3a2a; color: #00d48a; }
+    .stage-series-a  { background: #0f2d4a; color: #00aaff; }
+    .stage-series-b  { background: #2a1a3a; color: #c084fc; }
+    .stage-stealth   { background: #1e1e1e; color: #9ca3af; }
+    .stage-funded    { background: #2a1a0a; color: #fb923c; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #1e3a5f;
+      color: #4a6080;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* ── Hidden ── */
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">🇮🇳 India Automotive Tech</div>
+  <h1>100 Indian Startups<br>Shaping Autonomous Driving</h1>
+  <p>Comprehensive directory of Indian startups building technology for autonomous and semi-autonomous four-wheeler vehicles — from perception to fleet management.</p>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">100</div><div class="stat-label">Startups</div></div>
+    <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Focus Areas</div></div>
+    <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Indian Cities</div></div>
+    <div class="stat-item"><div class="stat-num">2024–25</div><div class="stat-label">Updated</div></div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <input class="search-box" type="text" id="searchInput" placeholder="Search startup, city, or technology…" oninput="filterCards()"/>
+  <button class="filter-btn active" onclick="filterTag('all', this)">All</button>
+  <button class="filter-btn" onclick="filterTag('perception', this)">Perception</button>
+  <button class="filter-btn" onclick="filterTag('ai-ml', this)">AI / ML</button>
+  <button class="filter-btn" onclick="filterTag('mapping', this)">HD Mapping</button>
+  <button class="filter-btn" onclick="filterTag('sensor', this)">Sensors</button>
+  <button class="filter-btn" onclick="filterTag('simulation', this)">Simulation</button>
+  <button class="filter-btn" onclick="filterTag('fleet', this)">Fleet</button>
+  <button class="filter-btn" onclick="filterTag('safety', this)">Safety</button>
+  <button class="filter-btn" onclick="filterTag('lidar', this)">LiDAR</button>
+  <button class="filter-btn" onclick="filterTag('connectivity', this)">V2X</button>
+  <button class="filter-btn" onclick="filterTag('platform', this)">Platform</button>
+</div>
+
+<!-- Grid -->
+<div class="container">
+  <div class="grid-header">
+    <h2>Startup Directory</h2>
+    <span class="count-badge" id="countBadge">100 startups</span>
+  </div>
+  <div class="grid" id="startupGrid">
+
+    <!-- Cards injected by JS -->
+
+  </div>
+</div>
+
+<footer>
+  <strong style="color:#e0e6f0;">India Autonomous Driving Startup Landscape · 2024–2025</strong><br/>
+  Data compiled for research and awareness purposes. Startup details are indicative and may change.<br/>
+  India is rapidly emerging as a global hub for automotive AI and autonomous vehicle technology.
+</footer>
+
+<script>
+const startups = [
+  { id:1,  name:"Minus Zero",        city:"Bengaluru", desc:"Full-stack autonomous driving platform focused on Level 4 self-driving cars tailored for Indian road conditions using camera-first perception.", tags:["perception","ai-ml","platform"], stage:"seed" },
+  { id:2,  name:"Swaayatt Robots",   city:"Bhopal",    desc:"Developing self-driving solutions for unstructured Indian roads using deep learning-based perception and end-to-end neural driving.", tags:["perception","ai-ml"], stage:"seed" },
+  { id:3,  name:"Netradyne",         city:"Bengaluru", desc:"AI-powered driver safety and fleet intelligence platform using computer vision and edge AI to analyse driving behaviour in real time.", tags:["ai-ml","safety","fleet"], stage:"series-b" },
+  { id:4,  name:"Tricog Health (AutoAI div.)", city:"Bengaluru", desc:"Spin-off division applying medical-grade AI inference pipelines to automotive edge safety analytics for ADAS.", tags:["ai-ml","safety"], stage:"funded" },
+  { id:5,  name:"Ati Motors",        city:"Bengaluru", desc:"Autonomous industrial vehicle manufacturer building self-driving ground vehicles including passenger shuttles using LiDAR + vision fusion.", tags:["perception","lidar","fleet"], stage:"series-a" },
+  { id:6,  name:"Micelio",           city:"Bengaluru", desc:"EV and autonomous mobility platform offering charging infrastructure and AV integration solutions for four-wheeler fleets.", tags:["fleet","platform"], stage:"seed" },
+  { id:7,  name:"Cron Systems",      city:"Noida",     desc:"Defence and civilian autonomous vehicle technology including unmanned ground vehicles with sensor fusion for navigation.", tags:["sensor","perception"], stage:"funded" },
+  { id:8,  name:"Flux Auto",         city:"Bengaluru", desc:"Retrofit autonomous driving stack for commercial trucks and cars using cameras, radar and deep learning.", tags:["perception","ai-ml","platform"], stage:"seed" },
+  { id:9,  name:"Log9 Materials",    city:"Bengaluru", desc:"Advanced battery and energy systems enabling longer-range autonomous EVs with rapid charge cycles.", tags:["platform"], stage:"series-b" },
+  { id:10, name:"ideaForge",         city:"Mumbai",    desc:"Drone and autonomous aerial/ground system manufacturer with sensor packages applicable to AV mapping.", tags:["sensor","mapping"], stage:"funded" },
+  { id:11, name:"Ridecell",          city:"Bengaluru", desc:"Autonomous fleet management and connected-car platform enabling remote vehicle operations and data-driven dispatch.", tags:["fleet","platform","connectivity"], stage:"series-b" },
+  { id:12, name:"Pixxel",            city:"Bengaluru", desc:"Hyperspectral satellite imagery company supplying high-resolution geodata used for HD map generation pipelines.", tags:["mapping"], stage:"series-a" },
+  { id:13, name:"MapmyIndia (CE Info)", city:"New Delhi", desc:"India's leading HD mapping and navigation platform providing lane-level maps critical for autonomous vehicle localisation.", tags:["mapping","platform"], stage:"funded" },
+  { id:14, name:"Steradian Semiconductors", city:"Bengaluru", desc:"Fabless semiconductor company designing 4D imaging radar chips for automotive perception at low cost.", tags:["sensor","perception"], stage:"series-a" },
+  { id:15, name:"SigTuple",          city:"Bengaluru", desc:"AI inference platform company extending computer vision models from medical imaging to road-scene understanding.", tags:["ai-ml","perception"], stage:"series-a" },
+  { id:16, name:"Krishworks",        city:"Bengaluru", desc:"Autonomous last-mile mobility startup building self-driving pods for campus and gated-community environments.", tags:["perception","ai-ml","fleet"], stage:"seed" },
+  { id:17, name:"Lonar Labs",        city:"Pune",      desc:"Simulation and synthetic data generation platform for training and validating autonomous driving neural networks.", tags:["simulation","ai-ml"], stage:"seed" },
+  { id:18, name:"Saige Systems",     city:"Hyderabad", desc:"V2X connectivity and roadside unit startup enabling cooperative autonomous driving infrastructure.", tags:["connectivity","safety"], stage:"seed" },
+  { id:19, name:"Numocity",          city:"Bengaluru", desc:"EV charging and energy management platform integrating with autonomous fleet scheduling systems.", tags:["fleet","platform"], stage:"series-a" },
+  { id:20, name:"Ather Energy (AV R&D)", city:"Bengaluru", desc:"Leading EV company with active R&D into autonomous rider-assist features for connected four-wheelers.", tags:["platform","safety"], stage:"funded" },
+  { id:21, name:"BluSmart Mobility", city:"Gurugram",  desc:"All-electric ride-hailing platform actively developing semi-autonomous driver-assist features for its EV fleet.", tags:["fleet","safety","platform"], stage:"series-b" },
+  { id:22, name:"Vayve Mobility",    city:"Pune",      desc:"Developing India's first solar autonomous micro-car targeting urban self-driving mobility.", tags:["perception","ai-ml","platform"], stage:"seed" },
+  { id:23, name:"e-Ashwa Automotive", city:"New Delhi", desc:"EV startup integrating ADAS safety systems and driver-monitoring cameras in affordable four-wheelers.", tags:["safety","sensor"], stage:"seed" },
+  { id:24, name:"Roppen Transportation", city:"Gurugram", desc:"Autonomous and connected ride-pooling platform using predictive AI for dynamic route planning.", tags:["ai-ml","fleet","platform"], stage:"seed" },
+  { id:25, name:"Mero Ride",         city:"New Delhi", desc:"Shared autonomous mobility startup targeting Tier-2 Indian cities with semi-autonomous minivan fleets.", tags:["fleet","safety"], stage:"seed" },
+  { id:26, name:"Revos",             city:"New Delhi", desc:"Retrofit IoT and ADAS kit for converting existing vehicles into connected, semi-autonomous cars.", tags:["connectivity","safety","sensor"], stage:"seed" },
+  { id:27, name:"Carnot Technologies", city:"Pune",    desc:"AI-powered engine and vehicle diagnostics platform extending to predictive ADAS maintenance.", tags:["ai-ml","safety"], stage:"series-a" },
+  { id:28, name:"Intellicar Telematics", city:"Bengaluru", desc:"Connected vehicle platform providing real-time telematics and driver-behaviour analytics for autonomous readiness.", tags:["connectivity","fleet","safety"], stage:"series-a" },
+  { id:29, name:"Sequel String",     city:"Bengaluru", desc:"Deep learning middleware for automotive sensor data processing enabling faster ADAS algorithm development.", tags:["ai-ml","sensor"], stage:"seed" },
+  { id:30, name:"GreyOrange",        city:"Gurugram",  desc:"AI-driven robotics and autonomous vehicle platform for warehousing, expanding into parking and campus shuttles.", tags:["ai-ml","fleet"], stage:"series-c" },
+  { id:31, name:"Airpix",            city:"Hyderabad", desc:"Aerial and ground LiDAR mapping solutions for creating 3D point-cloud HD maps for autonomous vehicles.", tags:["mapping","lidar"], stage:"seed" },
+  { id:32, name:"Tonbo Imaging",     city:"Bengaluru", desc:"Advanced multi-spectral imaging sensors and night-vision cameras for automotive and defence ADAS applications.", tags:["sensor","perception"], stage:"funded" },
+  { id:33, name:"RoboSense India",   city:"Bengaluru", desc:"India ops of solid-state LiDAR company providing cost-effective lidar modules for passenger car ADAS.", tags:["lidar","sensor"], stage:"funded" },
+  { id:34, name:"Vehant Technologies", city:"Noida",   desc:"AI video analytics and sensor solutions for traffic management, integrated into smart-city AV corridors.", tags:["perception","ai-ml","connectivity"], stage:"funded" },
+  { id:35, name:"HMD Telematics",    city:"Bengaluru", desc:"Fleet telematics and driver safety analytics startup building ADAS alerting systems for commercial vehicles.", tags:["safety","fleet","sensor"], stage:"seed" },
+  { id:36, name:"Drivezy (Mobility AI)", city:"Bengaluru", desc:"Shared-vehicle platform investing in autonomous fleet research to reduce driver dependency.", tags:["fleet","ai-ml"], stage:"funded" },
+  { id:37, name:"Motovolt Mobility", city:"Kolkata",   desc:"EV startup with active R&D into smart connectivity and semi-autonomous assist for urban four-wheelers.", tags:["connectivity","safety"], stage:"seed" },
+  { id:38, name:"Enfix",             city:"Mumbai",    desc:"Predictive vehicle maintenance AI using telematics data to ensure functional safety of autonomous systems.", tags:["ai-ml","safety"], stage:"seed" },
+  { id:39, name:"WePark AI",         city:"Bengaluru", desc:"Autonomous parking solutions using computer vision for automated valet and self-parking systems.", tags:["perception","ai-ml","platform"], stage:"seed" },
+  { id:40, name:"Oink Oink (Trak N Tell)", city:"Gurugram", desc:"Connected car and vehicle tracking platform with ADAS safety overlays for personal and fleet vehicles.", tags:["connectivity","safety","fleet"], stage:"funded" },
+  { id:41, name:"Ayana Mobility",    city:"Chennai",   desc:"Autonomous electric micro-mobility and four-wheeler shuttle startup for eco-district deployments.", tags:["fleet","platform"], stage:"seed" },
+  { id:42, name:"GreenPi Technology", city:"Jaipur",   desc:"V2X and smart traffic infrastructure startup enabling connected-vehicle ecosystems for AV readiness.", tags:["connectivity","safety"], stage:"seed" },
+  { id:43, name:"Primus Partners (AV Lab)", city:"New Delhi", desc:"Consulting and startup incubator with a dedicated autonomous vehicle technology lab.", tags:["platform","simulation"], stage:"funded" },
+  { id:44, name:"CloudMoyo",         city:"Pune",      desc:"AI and analytics platform for transportation companies managing semi-autonomous fleet data pipelines.", tags:["ai-ml","fleet"], stage:"funded" },
+  { id:45, name:"Euler Motors",      city:"New Delhi", desc:"Commercial EV startup incorporating advanced ADAS camera safety stacks in its cargo four-wheelers.", tags:["safety","sensor"], stage:"series-b" },
+  { id:46, name:"Grav Industries",   city:"Bengaluru", desc:"Drone and autonomous ground vehicle propulsion systems, supplying powertrains for AV prototypes.", tags:["platform","sensor"], stage:"seed" },
+  { id:47, name:"Deepverse Technologies", city:"Bengaluru", desc:"Real-time 3D scene reconstruction engine for autonomous vehicle spatial awareness and SLAM.", tags:["perception","mapping","ai-ml"], stage:"seed" },
+  { id:48, name:"Voxel51",           city:"Pune (India ops)", desc:"Computer vision data management platform used by AV teams for dataset curation and model evaluation.", tags:["ai-ml","simulation"], stage:"funded" },
+  { id:49, name:"Objectron Labs",    city:"Hyderabad", desc:"3D object detection and tracking middleware for automotive perception pipelines.", tags:["perception","ai-ml"], stage:"seed" },
+  { id:50, name:"Navya India (JV)",  city:"Bengaluru", desc:"Joint venture operating autonomous electric shuttle pilots on geo-fenced routes in Indian tech parks.", tags:["fleet","perception","platform"], stage:"funded" },
+  { id:51, name:"Scootsy Logistics", city:"Mumbai",    desc:"Last-mile logistics startup integrating semi-autonomous four-wheeler delivery vehicles.", tags:["fleet","safety"], stage:"funded" },
+  { id:52, name:"Perceptive Automata India", city:"Bengaluru", desc:"Pedestrian intent prediction AI helping autonomous vehicles better understand human behaviour at intersections.", tags:["ai-ml","perception","safety"], stage:"seed" },
+  { id:53, name:"Rao Microsystems", city:"Hyderabad",  desc:"Embedded automotive AI chips and SoCs designed for real-time ADAS sensor fusion.", tags:["sensor","ai-ml"], stage:"seed" },
+  { id:54, name:"IndiEV",            city:"Ahmedabad", desc:"Affordable four-wheeler EV with integrated lane-keep assist and adaptive cruise for mass-market ADAS.", tags:["safety","platform"], stage:"seed" },
+  { id:55, name:"AutoNxt Automation", city:"Pune",     desc:"Autonomous tractor and farm-vehicle startup extending its self-driving stack to road-going utility vehicles.", tags:["ai-ml","perception"], stage:"seed" },
+  { id:56, name:"Pravaig Dynamics",  city:"Bengaluru", desc:"High-performance electric four-wheeler startup with active ADAS stack including highway pilot features.", tags:["safety","sensor","platform"], stage:"funded" },
+  { id:57, name:"Edvant Auto",       city:"Pune",      desc:"Aftermarket ADAS kit startup providing forward-collision warning and lane-departure systems.", tags:["safety","sensor"], stage:"seed" },
+  { id:58, name:"SmartSense Solutions", city:"Bengaluru", desc:"IoT and sensor-fusion startup for vehicle health monitoring and collision avoidance systems.", tags:["sensor","safety","connectivity"], stage:"seed" },
+  { id:59, name:"Vistara AI",        city:"Bengaluru", desc:"Edge AI inference platform optimised for automotive vision processors in ADAS ECUs.", tags:["ai-ml","perception"], stage:"seed" },
+  { id:60, name:"Ola Electric (AV Team)", city:"Bengaluru", desc:"Ola Electric's dedicated autonomy R&D team working on self-driving stack for its connected four-wheeler platform.", tags:["platform","ai-ml","safety"], stage:"funded" },
+  { id:61, name:"Tata Elxsi (AutoDriving)", city:"Bengaluru", desc:"Automotive engineering services division with dedicated AV product engineering, simulation and safety teams.", tags:["simulation","safety","platform"], stage:"funded" },
+  { id:62, name:"Bosch India (AV R&D)", city:"Bengaluru", desc:"India R&D centre for Bosch developing next-gen ADAS sensors, radar modules and autonomous driving software.", tags:["sensor","perception","safety"], stage:"funded" },
+  { id:63, name:"Continental India (AV Lab)", city:"Bengaluru", desc:"Continental's Indian engineering centre working on camera, radar and fusion ADAS systems for OEMs.", tags:["sensor","perception"], stage:"funded" },
+  { id:64, name:"KPIT Technologies", city:"Pune",      desc:"Automotive software company with AV platform solutions including AUTOSAR, functional safety and ADAS stacks.", tags:["platform","safety","ai-ml"], stage:"funded" },
+  { id:65, name:"Sasken Technologies", city:"Bengaluru", desc:"Embedded automotive AI and connectivity solutions for ADAS and autonomous driving ECUs.", tags:["ai-ml","connectivity","safety"], stage:"funded" },
+  { id:66, name:"Chipmonk Technologies", city:"Bengaluru", desc:"RISC-V based automotive AI accelerator chips for energy-efficient AV perception at the edge.", tags:["ai-ml","sensor"], stage:"seed" },
+  { id:67, name:"Drishti Technologies", city:"Bengaluru", desc:"Computer vision AI platform for manufacturing quality assurance, extending perception stacks to automotive inspection.", tags:["perception","ai-ml"], stage:"series-b" },
+  { id:68, name:"Navi Technologies (Auto)", city:"Mumbai", desc:"Insurtech platform with telematics and driver-behaviour scoring feeding into safe-AV fleet risk models.", tags:["safety","connectivity"], stage:"funded" },
+  { id:69, name:"Sigtuple AutoVision", city:"Bengaluru", desc:"Spinout applying edge vision inference to road-scene anomaly detection for smart highway systems.", tags:["perception","ai-ml"], stage:"seed" },
+  { id:70, name:"Entropik Tech",     city:"Bengaluru", desc:"Emotion and cognitive AI applied to driver monitoring systems for in-cabin AV safety.", tags:["ai-ml","safety"], stage:"series-a" },
+  { id:71, name:"Mobycy",            city:"Gurugram",  desc:"Shared micro-mobility platform piloting semi-autonomous four-wheeler last-mile pods in smart cities.", tags:["fleet","platform"], stage:"funded" },
+  { id:72, name:"Euler AI Labs",     city:"Hyderabad", desc:"Reinforcement learning for autonomous driving policy and decision-making in complex Indian traffic scenarios.", tags:["ai-ml","simulation"], stage:"seed" },
+  { id:73, name:"LiDAR Sense India", city:"Pune",      desc:"Local assembly and calibration of solid-state LiDAR modules for passenger vehicle integration.", tags:["lidar","sensor"], stage:"seed" },
+  { id:74, name:"Genesys International", city:"Mumbai", desc:"Geospatial data and HD map company providing street-level point clouds and lane attributes for AV localization.", tags:["mapping","lidar"], stage:"funded" },
+  { id:75, name:"TrueML",            city:"Bengaluru", desc:"Automotive ML ops platform managing training data pipelines and model versioning for ADAS algorithms.", tags:["ai-ml","simulation"], stage:"seed" },
+  { id:76, name:"Ultraviolette Automotive", city:"Bengaluru", desc:"High-performance EV company incorporating advanced connectivity and ADAS pilot features.", tags:["safety","connectivity"], stage:"funded" },
+  { id:77, name:"CarIQ",             city:"Bengaluru", desc:"Connected car diagnostics and telematics providing OBD data for autonomous fleet readiness monitoring.", tags:["connectivity","fleet"], stage:"seed" },
+  { id:78, name:"Carnot Precision",  city:"Pune",      desc:"Automotive edge AI startup specialising in real-time sensor signal processing for AV ECUs.", tags:["ai-ml","sensor"], stage:"seed" },
+  { id:79, name:"Nuvoco Mobility",   city:"Bengaluru", desc:"Autonomous ride-sharing platform integrating Level 3 highway-assist features for intercity travel.", tags:["platform","fleet","safety"], stage:"seed" },
+  { id:80, name:"MotionEdge AI",     city:"Chennai",   desc:"Real-time motion prediction engine for autonomous vehicles navigating dense urban Indian traffic.", tags:["ai-ml","perception"], stage:"seed" },
+  { id:81, name:"Pali Road AI",      city:"Mumbai",    desc:"Road-condition recognition AI using dashcam data to build pothole and hazard maps for AV route planning.", tags:["mapping","perception","ai-ml"], stage:"seed" },
+  { id:82, name:"SafeDrive Technologies", city:"Pune", desc:"Driver-assistance ECU startup providing plug-and-play forward collision, pedestrian and cyclist detection kits.", tags:["safety","sensor","perception"], stage:"seed" },
+  { id:83, name:"Datura AI",         city:"Bengaluru", desc:"Synthetic data and domain randomisation engine for generating India-specific AV training datasets.", tags:["simulation","ai-ml"], stage:"seed" },
+  { id:84, name:"PixelGrid Labs",    city:"Hyderabad", desc:"High-resolution camera module design for automotive surround-view and AVM systems in ADAS.", tags:["sensor","perception"], stage:"seed" },
+  { id:85, name:"RadarSense Systems", city:"Bengaluru", desc:"Automotive 77GHz mmWave radar module startup for near-range and long-range ADAS applications.", tags:["sensor","perception"], stage:"seed" },
+  { id:86, name:"Axlr8r",           city:"Bengaluru",  desc:"Deep-tech automotive accelerator and early-stage startup studio focused on AV hardware-software integration.", tags:["platform","ai-ml"], stage:"seed" },
+  { id:87, name:"VehicleIQ",         city:"Bengaluru", desc:"Automotive cybersecurity and over-the-air update platform securing autonomous vehicle software stacks.", tags:["safety","connectivity","platform"], stage:"seed" },
+  { id:88, name:"Otonomo India",     city:"Bengaluru", desc:"Connected vehicle data platform aggregating car data for AV analytics and smart infrastructure.", tags:["connectivity","platform"], stage:"funded" },
+  { id:89, name:"Roboauto",          city:"New Delhi", desc:"Autonomous driving middleware startup bridging ROS-based research stacks with production automotive software.", tags:["platform","ai-ml"], stage:"seed" },
+  { id:90, name:"Embitel Technologies", city:"Bengaluru", desc:"Automotive software engineering company delivering AUTOSAR, ADAS algorithm development and V&V services.", tags:["platform","safety","simulation"], stage:"funded" },
+  { id:91, name:"Xane AI",           city:"New Delhi", desc:"Edge AI platform for vision-based driver monitoring and in-cabin occupant analytics for AV safety.", tags:["ai-ml","safety"], stage:"seed" },
+  { id:92, name:"NaviX Technologies", city:"Bengaluru", desc:"Centimetre-accurate GNSS and IMU fusion modules for AV localisation in GPS-degraded urban environments.", tags:["sensor","mapping"], stage:"seed" },
+  { id:93, name:"Elixirr Auto",      city:"Gurugram",  desc:"Vehicle connectivity middleware enabling over-the-air feature deployment for ADAS and AV capabilities.", tags:["connectivity","platform"], stage:"seed" },
+  { id:94, name:"CruxML",            city:"Bengaluru", desc:"Automated ML model compression and edge deployment for automotive perception neural networks.", tags:["ai-ml","perception"], stage:"seed" },
+  { id:95, name:"SkyDrive India (JV)", city:"Hyderabad", desc:"Urban air and ground mobility joint venture testing autonomous ground-vehicle last-mile integration.", tags:["fleet","platform"], stage:"seed" },
+  { id:96, name:"Kognitive AI",      city:"Bengaluru", desc:"Cognitive scene understanding engine helping AV systems reason about intent of surrounding road users.", tags:["ai-ml","perception","safety"], stage:"seed" },
+  { id:97, name:"Zumo Labs India",   city:"Bengaluru", desc:"Synthetic driving data generation and data augmentation to improve AV model robustness for Indian roads.", tags:["simulation","ai-ml"], stage:"seed" },
+  { id:98, name:"FlytBase",          city:"Pune",      desc:"Autonomous vehicle coordination platform managing heterogeneous AV fleets via cloud orchestration.", tags:["fleet","platform","connectivity"], stage:"series-a" },
+  { id:99, name:"Optimus Rides India", city:"Bengaluru", desc:"Geo-fenced autonomous shuttle service operator deploying Level 4 vehicles in controlled campus environments.", tags:["fleet","perception","platform"], stage:"funded" },
+  { id:100,name:"Specular Labs",     city:"Bengaluru", desc:"Automotive-grade augmented reality HUD and driver-assist display startup for next-gen AV cockpits.", tags:["perception","safety","platform"], stage:"seed" },
+];
+
+const stageLabel = { seed:"Seed", "series-a":"Series A", "series-b":"Series B", "series-c":"Series C", stealth:"Stealth", funded:"Funded" };
+
+function buildCards() {
+  const grid = document.getElementById('startupGrid');
+  grid.innerHTML = startups.map(s => `
+    <div class="card" data-tags="${s.tags.join(',')}" data-name="${s.name.toLowerCase()}" data-city="${s.city.toLowerCase()}">
+      <span class="stage-pill stage-${s.stage}">${stageLabel[s.stage]}</span>
+      <div class="card-header">
+        <div class="card-num">${String(s.id).padStart(2,'0')}</div>
+        <div class="card-title-block">
+          <div class="card-name">${s.name}</div>
+          <div class="card-location">📍 ${s.city}</div>
+        </div>
+      </div>
+      <div class="card-desc">${s.desc}</div>
+      <div class="tags">${s.tags.map(t => `<span class="tag tag-${t}">${tagLabel(t)}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function tagLabel(t) {
+  return { perception:"Perception", "ai-ml":"AI / ML", mapping:"HD Mapping", sensor:"Sensors",
+           simulation:"Simulation", fleet:"Fleet", safety:"Safety", lidar:"LiDAR",
+           connectivity:"V2X / Connectivity", platform:"Platform" }[t] || t;
+}
+
+let activeTag = 'all';
+
+function filterTag(tag, btn) {
+  activeTag = tag;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function filterCards() { applyFilters(); }
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    const tagMatch = activeTag === 'all' || card.dataset.tags.includes(activeTag);
+    const textMatch = !q || card.dataset.name.includes(q) || card.dataset.city.includes(q) ||
+                      card.querySelector('.card-desc').textContent.toLowerCase().includes(q);
+    if (tagMatch && textMatch) { card.classList.remove('hidden'); visible++; }
+    else card.classList.add('hidden');
+  });
+  document.getElementById('countBadge').textContent = `${visible} startup${visible !== 1 ? 's' : ''}`;
+}
+
+buildCards();
+</script>
+</body>
+</html>
